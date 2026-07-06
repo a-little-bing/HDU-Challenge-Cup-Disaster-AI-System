@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>灾害检测系统 - 天穹灵析</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1 class="main-title">🚨 灾害检测系统</h1>
+
+  <div class="page-container">
+    <div class="content-card">
+      <h2>图像上传与分析</h2>
+      <p>请上传现场图像，系统将自动检测火灾、地震、洪水等灾害类型。</p>
+      <form action="detection.php" method="post" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required />
+        <br><br>
+        <button type="submit">开始检测</button>
+      </form>
+    </div>
+
+    <a href="index.html" class="back-button">← 返回主页</a>
+  </div>
+</body>
+</html>

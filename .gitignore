@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+log.txt
+debug_log.txt
+uploads/
+results/
+runs/
+
+.vscode/
+.idea/

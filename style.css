@@ -1,0 +1,311 @@
+@font-face {
+  font-family: 'Orbitron';
+  src: url('./fonts/Orbitron-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* 全局样式 */
+body {
+  margin: 0;
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  background: url('./images/disaster_bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* 主标题：科技感极强的特效文字 */
+.main-title {
+  position: relative;
+  text-align: center;
+  font-size: 4rem;
+  font-weight: 900;
+  margin-top: 60px;
+  padding: 20px 40px;
+  background: linear-gradient(270deg, #ff003c, #ff9900, #00ff90, #00eaff, #3a8dde, #cc66ff, #ff003c);
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: moveGradient 6s linear infinite, bounceScale 4s ease-in-out infinite;
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  text-shadow:
+    0 0 4px rgba(0,255,255,0.2),
+    0 0 8px rgba(0,255,255,0.15),
+    0 0 12px rgba(0,255,255,0.1);
+}
+
+@keyframes moveGradient {
+  0% { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+@keyframes bounceScale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+.main-title::after {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+  border: 2px solid rgba(0, 255, 255, 0.15);
+  border-radius: 20px;
+  pointer-events: none;
+  animation: glowFrame 6s ease-in-out infinite;
+}
+
+@keyframes glowFrame {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0,255,255,0.2);
+    opacity: 0.4;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0,255,255,0.35);
+    opacity: 0.6;
+  }
+}
+
+
+/* 外轮廓发光边框（自然感） */
+.main-title::after {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+  border: 2px solid rgba(0, 255, 255, 0.15);
+  border-radius: 20px;
+  pointer-events: none;
+  animation: glowFrame 6s ease-in-out infinite;
+}
+
+/* 外框轻柔发光 */
+@keyframes glowFrame {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0,255,255,0.2);
+    opacity: 0.4;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0,255,255,0.35);
+    opacity: 0.6;
+  }
+}
+
+
+/* 渐变流动动画 */
+@keyframes moveGradient {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 100% center;
+  }
+}
+
+/* 缓慢跳动动画（可选） */
+@keyframes bounceScale {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+
+
+/* 模块容器 */
+.module-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px;
+  padding: 80px 20px 100px;
+  flex-wrap: wrap;
+  flex-grow: 1;
+}
+
+/* 模块尺寸更大，更显眼 */
+.module {
+  width: 550px;
+  height: 330px;
+  border-radius: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 22px rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(0, 255, 255, 0.2);
+  backdrop-filter: blur(3px);
+}
+
+.module:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+}
+
+/* 背景图层 */
+.module.left::before,
+.module.right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.75);
+  z-index: 1;
+}
+
+.module.left::before {
+  background-image: url('./images/disaster_detection_bg.jpg');
+}
+
+.module.right::before {
+  background-image: url('./images/disaster_qa_bg.jpg');
+}
+
+/* 模块文字层 */
+.overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  border-radius: 18px;
+  backdrop-filter: blur(6px);
+  width: 90%;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.2);
+}
+
+/* 模块标题文字 */
+.overlay h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* 模块描述文字 */
+.overlay p {
+  font-size: 1.2rem;
+  color: #ccc;
+}
+
+
+.page-container {
+  padding: 80px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 40vh;
+  background: linear-gradient(to bottom, #0d1117 30%, #111827);
+  color: #fff;
+}
+
+.content-card {
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 30px 40px;
+  max-width: 900px;
+  width: 90%;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.content-card:hover {
+  transform: scale(1.01);
+}
+
+.back-button {
+  margin-top: 40px;
+  padding: 12px 24px;
+  border: none;
+  background: #3a8dde;
+  color: white;
+  border-radius: 12px;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.back-button:hover {
+  background: #5ba7ff;
+}
+
+.ai-answer-box {
+  padding: 12px;
+  background-color: #111 !important;  /* 强制黑底 */
+  color: #fff !important;             /* 强制白字 */
+  border-left: 4px solid #4CAF50;
+  font-size: 1.1em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* =============================
+   AI 数字人专属样式
+============================= */
+
+/* 通用视频样式 */
+.ai-agent-video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+/* 提问页布局 */
+.qa-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* 提问输入框样式 */
+.qa-form-box {
+  flex: 2;
+}
+
+/* AI 视频区域 */
+.qa-video-box {
+  flex: 1;
+  max-width: 300px;
+}
+
+/* 回答页上下布局 */
+.qa-answer-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  padding: 30px;
+}
+
+.qa-answer-box {
+  width: 100%;
+  max-width: 800px;
+  background-color: #ffffff10;
+  padding: 20px;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 18px;
+}
